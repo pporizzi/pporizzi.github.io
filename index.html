@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>뽀리 | AI Portfolio</title>
+
+  <style>
+    /* 기본 설정 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Malgun Gothic', sans-serif;
+      background: #eaf7ff;
+      color: #29445d;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 상단 메뉴 */
+    header {
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.85);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      color: #4b9bd5;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #399bdc;
+    }
+
+    /* 히어로 섹션 */
+    .hero {
+      min-height: 620px;
+      padding: 65px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #cceaff, #edf9ff);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+    }
+
+    .hello {
+      display: inline-block;
+      background: white;
+      color: #4b9bd5;
+      padding: 7px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 68px);
+      color: #294f70;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: #54a9e2;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: #58758d;
+      margin-bottom: 22px;
+    }
+
+    .major {
+      font-size: 14px !important;
+      color: #7593aa !important;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      background: #55a9e3;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .contact-btn:hover {
+      background: #348bc9;
+      transform: translateY(-3px);
+    }
+
+    /* 뽀리 캐릭터 이미지 */
+    .character {
+      width: 48%;
+      max-width: 550px;
+      position: relative;
+      z-index: 2;
+      animation: fly 4s ease-in-out infinite;
+    }
+
+    .character img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 15px 15px rgba(65,135,180,0.12));
+    }
+
+    /* 캐릭터가 하늘을 나는 효과 */
+    @keyframes fly {
+      0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+      }
+      50% {
+        transform: translateY(-18px) rotate(1deg);
+      }
+    }
+
+    /* 구름 장식 */
+    .cloud {
+      position: absolute;
+      color: white;
+      opacity: 0.8;
+      font-size: 75px;
+      animation: float 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .cloud1 {
+      top: 10%;
+      right: 8%;
+    }
+
+    .cloud2 {
+      bottom: 8%;
+      left: 4%;
+      font-size: 60px;
+      animation-delay: 1s;
+    }
+
+    .cloud3 {
+      top: 18%;
+      left: 42%;
+      font-size: 40px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    /* 공통 섹션 */
+    section:not(.hero) {
+      padding: 85px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title small {
+      color: #55a9e3;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      color: #294f70;
+      margin-top: 5px;
+    }
+
+    /* 경험과 활동 */
+    .experience {
+      background: white;
+    }
+
+    .experience-list {
+      max-width: 750px;
+      margin: auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .experience-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #f1f9ff;
+      border: 1px solid #e1f0fa;
+      border-radius: 18px;
+      padding: 25px;
+      transition: 0.3s;
+    }
+
+    .experience-item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 8px 20px rgba(65,145,195,0.1);
+    }
+
+    .experience-icon {
+      width: 55px;
+      height: 55px;
+      background: white;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      flex-shrink: 0;
+    }
+
+    .experience-item h3 {
+      font-size: 18px;
+      color: #355c7b;
+    }
+
+    .experience-item p {
+      font-size: 14px;
+      color: #8299aa;
+    }
+
+    /* 프로젝트 카드 */
+    .projects {
+      background: #eaf7ff;
+    }
+
+    .project-grid {
+      max-width: 850px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 22px;
+      padding: 30px;
+      min-height: 220px;
+      border: 1px solid #dceefb;
+      box-shadow: 0 8px 25px rgba(75,140,180,0.06);
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(75,140,180,0.13);
+    }
+
+    .project-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      font-size: 20px;
+      color: #315b7d;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      color: #8a9eae;
+    }
+
+    .project-link {
+      margin-top: 20px;
+      color: #4a9fd9;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* 연락처 */
+    .contact {
+      background: white;
+      text-align: center;
+    }
+
+    .github-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #edf8ff;
+      padding: 18px 30px;
+      border-radius: 18px;
+      color: #397eae;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .github-box:hover {
+      background: #d9efff;
+      transform: scale(1.03);
+    }
+
+    .github-icon {
+      font-size: 25px;
+    }
+
+    /* 하단 */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #d6efff;
+      color: #7396ae;
+      font-size: 13px;
+    }
+
+    /* 모바일 화면 */
+    @media (max-width: 700px) {
+      header {
+        padding: 15px 6%;
+      }
+
+      nav {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 65px 7% 40px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text {
+        width: 100%;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero-text p {
+        font-size: 16px;
+      }
+
+      .character {
+        width: 100%;
+        max-width: 420px;
+        margin-top: 25px;
+      }
+
+      section:not(.hero) {
+        padding: 65px 7%;
+      }
+
+      .section-title h2 {
+        font-size: 27px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-item {
+        padding: 18px;
+      }
+
+      .github-box {
+        padding: 15px;
+        font-size: 13px;
+      }
+    }
+
+    /* 움직임 최소화 설정을 사용하는 경우 애니메이션 정지 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 상단 메뉴 -->
+  <header>
+    <div class="logo">☁️ PPORI</div>
+    <nav>
+      <a href="#about">소개</a>
+      <a href="#experience">경험</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 메인 히어로 섹션 -->
+    <section class="hero" id="about">
+
+      <!-- 하늘 구름 장식 -->
+      <div class="cloud cloud1">☁</div>
+      <div class="cloud cloud2">☁</div>
+      <div class="cloud cloud3">☁</div>
+
+      <!-- 왼쪽 소개 문구 -->
+      <div class="hero-text">
+        <span class="hello">✈️ HELLO, I'M PPORI!</span>
+
+        <h1>
+          안녕하세요,<br>
+          <span>뽀리</span>입니다.
+        </h1>
+
+        <p>
+          문제를 체계화하고<br>
+          도구로 푸는 사람
+        </p>
+
+        <p class="major">
+          국립창원대학교 인공지능학과
+        </p>
+
+        <a href="#projects" class="contact-btn">
+          프로젝트 구경하기 →
+        </a>
+      </div>
+
+      <!-- 오른쪽 뽀리 캐릭터 이미지 -->
+      <div class="character">
+        <img
+          src="ppori-character.webp"
+          alt="하늘을 날아가는 귀여운 대학생 뽀리와 비행기"
+        >
+      </div>
+
+    </section>
+
+    <!-- 경험과 활동 -->
+    <section class="experience" id="experience">
+      <div class="section-title">
+        <small>MY JOURNEY</small>
+        <h2>경험과 활동 🌱</h2>
+      </div>
+
+      <div class="experience-list">
+
+        <div class="experience-item">
+          <div class="experience-icon">🏆</div>
+          <div>
+            <h3>교내 AI 공모전 우수상</h3>
+            <p>인공지능 아이디어와 문제 해결 역량을 바탕으로 도전</p>
+          </div>
+        </div>
+
+        <div class="experience-item">
+          <div class="experience-icon">🔬</div>
+          <div>
+            <h3>컴퓨터보안 연구실 학부연구생</h3>
+            <p>컴퓨터 보안 분야 연구 및 학습 활동</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 프로젝트 -->
+    <section class="projects" id="projects">
+      <div class="section-title">
+        <small>MY PROJECTS</small>
+        <h2>만들고, 해결하고! 💻</h2>
+      </div>
+
+      <div class="project-grid">
+
+        <!-- 프로젝트 1 -->
+        <a href="gpa.html" class="project-card">
+          <div>
+            <div class="project-icon">💰</div>
+            <h3>더치페이 계산기</h3>
+            <p>모임 비용을 간편하게 나누고 정산하는 도구</p>
+          </div>
+
+          <div class="project-link">
+            프로젝트 바로가기 →
+          </div>
+        </a>
+
+        <!-- 프로젝트 2 -->
+        <a href="#" target="_blank"
+           rel="noopener noreferrer"
+           class="project-card">
+
+          <div>
+            <div class="project-icon">📅</div>
+            <h3>팀플 공강 찾기</h3>
+            <p>팀원들의 시간표를 활용해 함께 가능한 시간을 찾는 도구</p>
+          </div>
+
+          <div class="project-link">
+            프로젝트 바로가기 →
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 연락처 -->
+    <section class="contact" id="contact">
+      <div class="section-title">
+        <small>CONTACT ME</small>
+        <h2>함께 만들어 봐요! ☁️</h2>
+      </div>
+
+      <p style="margin-bottom:25px; color:#8299aa;">
+        새로운 아이디어와 프로젝트를 환영합니다.
+      </p>
+
+      <a href="https://github.com/pporizzi"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="github-box">
+
+        <span class="github-icon">🐙</span>
+        GitHub : github.com/pporizzi
+        <span>↗</span>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- 하단 -->
+  <footer>
+    <p>☁️ Made with curiosity by PPORI ✈️</p>
+    <p>© 2026 PPORI. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // 프로젝트 주소가 아직 준비되지 않은 경우 안내
+    document.querySelectorAll('a[href="#"]').forEach(link => {
+      link.addEventListener('click', function(event) {
+        event.preventDefault();
+        alert('팀플 공강 찾기 프로젝트 주소를 준비 중입니다!');
+      });
+    });
+  </script>
+
+</body>
+</html>
