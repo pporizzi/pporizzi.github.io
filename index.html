@@ -413,7 +413,7 @@
       }
     }
 
-    /* 움직임 최소화 설정을 사용하는 경우 애니메이션 정지 */
+    /* 움직임 최소화 설정 */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -517,8 +517,12 @@
 
       <div class="project-grid">
 
-        <!-- 프로젝트 1 -->
-        <a href="gpa.html" class="project-card">
+        <!-- 프로젝트 1: 새 탭에서 열기 -->
+        <a href="gpa.html"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="project-card">
+
           <div>
             <div class="project-icon">💰</div>
             <h3>더치페이 계산기</h3>
@@ -526,12 +530,13 @@
           </div>
 
           <div class="project-link">
-            프로젝트 바로가기 →
+            새 탭에서 열기 ↗
           </div>
         </a>
 
-        <!-- 프로젝트 2 -->
-        <a href="#" target="_blank"
+        <!-- 프로젝트 2: 주소 추후 입력, 새 탭에서 열기 -->
+        <a href="#"
+           target="_blank"
            rel="noopener noreferrer"
            class="project-card">
 
@@ -542,7 +547,7 @@
           </div>
 
           <div class="project-link">
-            프로젝트 바로가기 →
+            새 탭에서 열기 ↗
           </div>
         </a>
 
@@ -565,7 +570,6 @@
          rel="noopener noreferrer"
          class="github-box">
 
-        <!-- 문어 대신 노트북 이모지로 변경 -->
         <span class="github-icon">💻</span>
         GitHub : github.com/pporizzi
         <span>↗</span>
@@ -579,16 +583,6 @@
     <p>☁️ Made with curiosity by PPORI ✈️</p>
     <p>© 2026 PPORI. All rights reserved.</p>
   </footer>
-
-  <script>
-    // 프로젝트 주소가 아직 준비되지 않은 경우 안내
-    document.querySelectorAll('a[href="#"]').forEach(link => {
-      link.addEventListener('click', function(event) {
-        event.preventDefault();
-        alert('팀플 공강 찾기 프로젝트 주소를 준비 중입니다!');
-      });
-    });
-  </script>
 
 </body>
 </html>
