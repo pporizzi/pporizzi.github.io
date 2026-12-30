@@ -1,0 +1,824 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리들의 더치페이 계산기</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 25px 15px 50px;
+    background: #f7efdf;
+    font-family: "Malgun Gothic", sans-serif;
+    color: #51483e;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: #fffdf5;
+    padding: 30px;
+    border: 2px solid #e9dfc9;
+    border-radius: 8px;
+    box-shadow: 5px 7px 0 #e2d5bd;
+}
+
+h1 {
+    text-align: center;
+    font-size: 27px;
+    color: #655747;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #a39886;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.section { margin-top: 30px; }
+
+.section h2 {
+    font-size: 19px;
+    border-bottom: 2px dashed #e8dcc6;
+    padding-bottom: 12px;
+}
+
+.highlight {
+    background: linear-gradient(transparent 55%, #fff0a5 55%);
+    padding: 0 3px;
+}
+
+input, select, button {
+    font-family: inherit;
+    font-size: 14px;
+    border-radius: 7px;
+}
+
+input, select {
+    border: 1px solid #ded5c5;
+    background: #fffefa;
+    padding: 12px;
+    min-width: 0;
+    width: 100%;
+    color: #51483e;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #f4d98b;
+}
+
+button {
+    border: none;
+    padding: 11px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.8;
+    transform: translateY(-1px);
+}
+
+.add-btn {
+    background: #d9e9d1;
+    color: #526b4b;
+    white-space: nowrap;
+}
+
+.delete-btn {
+    background: #f6e0da;
+    color: #a45e50;
+    padding: 8px 10px;
+}
+
+.calculate-btn {
+    width: 100%;
+    background: #e9b8a8;
+    color: #704c42;
+    font-size: 18px;
+    padding: 16px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.row input { flex: 1; }
+
+.people-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.person {
+    background: #eaf0df;
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.person button {
+    background: none;
+    padding: 0;
+    color: #a0786b;
+}
+
+.expense-form {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr auto;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #faf6eb;
+    border-radius: 9px;
+    padding: 13px;
+    margin-bottom: 8px;
+    gap: 10px;
+}
+
+.expense-info {
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.expense-info strong { font-size: 15px; }
+
+.empty {
+    text-align: center;
+    color: #aaa08e;
+    padding: 22px 5px;
+    font-size: 13px;
+}
+
+.result {
+    display: none;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 3px double #e7d8bd;
+}
+
+.summary {
+    background: #f8f1dc;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 2;
+}
+
+.total {
+    font-size: 23px;
+    font-weight: bold;
+    color: #a66e56;
+}
+
+/* 정산 결과 가로 2단 레이아웃 */
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+.result-card {
+    background: #fffaf0;
+    border: 1px solid #e9dfc9;
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.result-card h3 {
+    font-size: 17px;
+    margin: 0 0 15px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed #e8dcc6;
+}
+
+.transfer {
+    background: #f4f0e8;
+    border-left: 5px solid #d8b98c;
+    border-radius: 7px;
+    padding: 13px;
+    margin-top: 10px;
+    line-height: 1.8;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.transfer strong { color: #9a6652; }
+
+/* 송금할 금액 빨간색 강조 */
+.transfer .total {
+    font-size: 22px;
+    font-weight: bold;
+    color: #e53935;
+    margin-top: 4px;
+}
+
+.person-detail {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.person-row {
+    padding: 12px 0;
+    border-bottom: 1px dashed #e6dccb;
+}
+
+.person-row:last-child { border-bottom: none; }
+
+.person-name {
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.person-money {
+    color: #928675;
+    font-size: 12px;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.receive {
+    background: #e1efdd;
+    color: #53734c;
+}
+
+.status.pay {
+    background: #f8e3dc;
+    color: #a45e50;
+}
+
+.status.done {
+    background: #eee9df;
+    color: #817765;
+}
+
+.note {
+    color: #998d7c;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.reset-btn {
+    background: #eee7da;
+    color: #827563;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* 모바일에서는 1단으로 배치 */
+@media (max-width: 600px) {
+    .container { padding: 22px 16px; }
+    h1 { font-size: 23px; }
+
+    .expense-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .expense-form input:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .expense-form button { width: 100%; }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .result-card { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🐰 우리들의 더치페이</h1>
+    <div class="subtitle">맛있게 먹고, 깔끔하게 정산하기 ♡</div>
+
+    <!-- 참석자 영역 -->
+    <section class="section">
+        <h2>👫 <span class="highlight">1. 참석자 등록</span></h2>
+
+        <div class="row">
+            <input type="text" id="personName"
+                   placeholder="참석자 이름을 입력하세요">
+            <button class="add-btn" onclick="addPerson()">+ 추가</button>
+        </div>
+
+        <div class="people-list" id="peopleList">
+            <div class="empty">참석자를 추가해 주세요.</div>
+        </div>
+    </section>
+
+    <!-- 지출 영역 -->
+    <section class="section">
+        <h2>💰 <span class="highlight">2. 지출 내역</span></h2>
+
+        <div class="expense-form">
+            <input type="text" id="expenseName" placeholder="지출 항목">
+            <input type="number" id="expenseAmount"
+                   placeholder="금액(원)" min="1" step="1">
+            <select id="payer">
+                <option value="">결제한 사람</option>
+            </select>
+            <button class="add-btn" onclick="addExpense()">+ 등록</button>
+        </div>
+
+        <div id="expenseList">
+            <div class="empty">아직 등록된 지출이 없어요.</div>
+        </div>
+    </section>
+
+    <button class="calculate-btn" onclick="calculate()">
+        ✨ 정산하기
+    </button>
+
+    <!-- 정산 결과 -->
+    <section class="result" id="result">
+
+        <h2>📋 <span class="highlight">3. 정산 결과</span></h2>
+
+        <div class="summary" id="summary"></div>
+
+        <div class="result-grid">
+
+            <!-- 왼쪽: 송금 안내 -->
+            <div class="result-card">
+                <h3>💸 송금 안내</h3>
+                <div id="transferList"></div>
+            </div>
+
+            <!-- 오른쪽: 개인별 정산 -->
+            <div class="result-card">
+                <h3>🧾 개인별 정산 내역</h3>
+                <div class="person-detail" id="personDetail"></div>
+            </div>
+
+        </div>
+
+        <div class="note" id="roundingNote"></div>
+
+        <button class="reset-btn" onclick="resetAll()">
+            ↻ 처음부터 다시 시작하기
+        </button>
+
+    </section>
+
+    <div class="note" style="text-align:center; margin-top:30px;">
+        💛 함께한 시간은 즐겁게, 정산은 정확하게!
+    </div>
+
+</div>
+
+<script>
+// 참석자와 지출 내역
+let people = [];
+let expenses = [];
+
+// 원 단위 쉼표 표시
+function won(amount) {
+    return Math.round(amount).toLocaleString("ko-KR") + "원";
+}
+
+// HTML 특수문자 처리
+function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+// 참석자 추가
+function addPerson() {
+    const input = document.getElementById("personName");
+    const name = input.value.trim();
+
+    if (!name) {
+        alert("참석자 이름을 입력해 주세요.");
+        return;
+    }
+
+    if (people.includes(name)) {
+        alert("이미 등록된 이름입니다.");
+        return;
+    }
+
+    people.push(name);
+    input.value = "";
+
+    renderPeople();
+    renderPayer();
+    hideResult();
+}
+
+// 참석자 목록 표시
+function renderPeople() {
+    const list = document.getElementById("peopleList");
+    list.innerHTML = "";
+
+    if (!people.length) {
+        list.innerHTML = '<div class="empty">참석자를 추가해 주세요.</div>';
+        return;
+    }
+
+    people.forEach((name, index) => {
+        const div = document.createElement("div");
+        div.className = "person";
+
+        const label = document.createElement("span");
+        label.textContent = "🐻 " + name;
+
+        const btn = document.createElement("button");
+        btn.textContent = "×";
+        btn.onclick = () => removePerson(index);
+
+        div.appendChild(label);
+        div.appendChild(btn);
+        list.appendChild(div);
+    });
+}
+
+// 참석자 삭제
+function removePerson(index) {
+    const name = people[index];
+
+    if (expenses.some(e => e.payer === name)) {
+        alert("이 사람이 결제한 지출을 먼저 삭제해 주세요.");
+        return;
+    }
+
+    if (!confirm(name + "님을 삭제할까요?")) return;
+
+    people.splice(index, 1);
+    renderPeople();
+    renderPayer();
+    hideResult();
+}
+
+// 결제자 목록
+function renderPayer() {
+    const select = document.getElementById("payer");
+    select.innerHTML = '<option value="">결제한 사람</option>';
+
+    people.forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+    });
+}
+
+// 지출 추가
+function addExpense() {
+    const name = document.getElementById("expenseName").value.trim();
+    const amount = Number(document.getElementById("expenseAmount").value);
+    const payer = document.getElementById("payer").value;
+
+    if (!name) {
+        alert("지출 항목을 입력해 주세요.");
+        return;
+    }
+
+    if (!Number.isSafeInteger(amount) || amount <= 0) {
+        alert("금액은 1원 이상의 정수로 입력해 주세요.");
+        return;
+    }
+
+    if (!payer) {
+        alert("결제한 사람을 선택해 주세요.");
+        return;
+    }
+
+    expenses.push({ name, amount, payer });
+
+    document.getElementById("expenseName").value = "";
+    document.getElementById("expenseAmount").value = "";
+
+    renderExpenses();
+    hideResult();
+}
+
+// 지출 목록
+function renderExpenses() {
+    const list = document.getElementById("expenseList");
+    list.innerHTML = "";
+
+    if (!expenses.length) {
+        list.innerHTML = '<div class="empty">아직 등록된 지출이 없어요.</div>';
+        return;
+    }
+
+    expenses.forEach((expense, index) => {
+        const div = document.createElement("div");
+        div.className = "expense-item";
+
+        const info = document.createElement("div");
+        info.className = "expense-info";
+
+        const title = document.createElement("strong");
+        title.textContent = expense.name;
+
+        const detail = document.createElement("div");
+        detail.textContent =
+            won(expense.amount) + " · " + expense.payer + " 결제";
+
+        info.appendChild(title);
+        info.appendChild(detail);
+
+        const btn = document.createElement("button");
+        btn.className = "delete-btn";
+        btn.textContent = "삭제";
+        btn.onclick = () => removeExpense(index);
+
+        div.appendChild(info);
+        div.appendChild(btn);
+        list.appendChild(div);
+    });
+}
+
+// 지출 삭제
+function removeExpense(index) {
+    expenses.splice(index, 1);
+    renderExpenses();
+    hideResult();
+}
+
+// 계산 결과 숨기기
+function hideResult() {
+    document.getElementById("result").style.display = "none";
+}
+
+// 송금 횟수 최소화
+function optimizeTransfers(balances) {
+    const list = balances
+        .filter(p => p.balance !== 0)
+        .map(p => ({ ...p }));
+
+    list.sort((a, b) =>
+        Math.abs(b.balance) - Math.abs(a.balance)
+    );
+
+    let best = null;
+    let bestCount = Infinity;
+
+    function search(index, transfers) {
+        if (transfers.length >= bestCount) return;
+
+        while (index < list.length &&
+               list[index].balance === 0) {
+            index++;
+        }
+
+        if (index === list.length) {
+            bestCount = transfers.length;
+            best = [...transfers];
+            return;
+        }
+
+        const person = list[index];
+        const tried = new Set();
+
+        for (let j = index + 1; j < list.length; j++) {
+            const other = list[j];
+
+            if (person.balance * other.balance >= 0) continue;
+            if (tried.has(other.balance)) continue;
+
+            tried.add(other.balance);
+
+            const oldPerson = person.balance;
+            const oldOther = other.balance;
+
+            const amount = Math.min(
+                Math.abs(oldPerson),
+                Math.abs(oldOther)
+            );
+
+            person.balance += oldPerson > 0 ? -amount : amount;
+            other.balance += oldOther > 0 ? -amount : amount;
+
+            const transfer = oldPerson < 0
+                ? {
+                    from: person.name,
+                    to: other.name,
+                    amount
+                }
+                : {
+                    from: other.name,
+                    to: person.name,
+                    amount
+                };
+
+            search(index, [...transfers, transfer]);
+
+            person.balance = oldPerson;
+            other.balance = oldOther;
+
+            if (oldPerson + oldOther === 0) break;
+        }
+    }
+
+    search(0, []);
+    return best || [];
+}
+
+// 정산 실행
+function calculate() {
+    if (people.length < 2) {
+        alert("참석자를 2명 이상 등록해 주세요.");
+        return;
+    }
+
+    if (!expenses.length) {
+        alert("지출 내역을 먼저 등록해 주세요.");
+        return;
+    }
+
+    const total = expenses.reduce(
+        (sum, e) => sum + e.amount, 0
+    );
+
+    if (!Number.isSafeInteger(total)) {
+        alert("전체 금액이 너무 큽니다.");
+        return;
+    }
+
+    const paid = {};
+    people.forEach(name => paid[name] = 0);
+
+    expenses.forEach(e => paid[e.payer] += e.amount);
+
+    const base = Math.floor(total / people.length);
+    const remainder = total % people.length;
+
+    const balances = people.map((name, index) => {
+        const share = base + (index < remainder ? 1 : 0);
+
+        return {
+            name,
+            paid: paid[name],
+            share,
+            balance: paid[name] - share
+        };
+    });
+
+    const transfers = optimizeTransfers(
+        balances.map(p => ({
+            name: p.name,
+            balance: p.balance
+        }))
+    );
+
+    document.getElementById("result").style.display = "block";
+
+    // 전체 금액 요약
+    document.getElementById("summary").innerHTML = `
+        <div>전체 지출 금액</div>
+        <div class="total">${won(total)}</div>
+        <div>참석 인원 ${people.length}명</div>
+        <div>1인 평균 부담액 약 ${won(total / people.length)}</div>
+    `;
+
+    // 송금 안내
+    const transferList = document.getElementById("transferList");
+    transferList.innerHTML = "";
+
+    if (!transfers.length) {
+        transferList.innerHTML = `
+            <div class="transfer">🎉 정산이 완료되었습니다!</div>
+        `;
+    } else {
+        transfers.forEach((t, index) => {
+            const div = document.createElement("div");
+            div.className = "transfer";
+
+            div.innerHTML = `
+                <strong>${index + 1}번 송금</strong><br>
+                <strong>${escapeHTML(t.from)}</strong> 님이<br>
+                <strong>${escapeHTML(t.to)}</strong> 님에게
+                <div class="total">${won(t.amount)}</div>
+                송금해 주세요.
+            `;
+
+            transferList.appendChild(div);
+        });
+    }
+
+    // 개인별 정산 내역
+    const detail = document.getElementById("personDetail");
+    detail.innerHTML = "";
+
+    balances.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "person-row";
+
+        let status;
+
+        if (p.balance > 0) {
+            status = `
+                <span class="status receive">
+                    받을 금액 ${won(p.balance)}
+                </span>`;
+        } else if (p.balance < 0) {
+            status = `
+                <span class="status pay">
+                    보낼 금액 ${won(-p.balance)}
+                </span>`;
+        } else {
+            status = `
+                <span class="status done">
+                    정산 완료 ✨
+                </span>`;
+        }
+
+        div.innerHTML = `
+            <div class="person-name">🐻 ${escapeHTML(p.name)}</div>
+            <div class="person-money">
+                결제 ${won(p.paid)}<br>
+                부담 ${won(p.share)}
+            </div>
+            ${status}
+        `;
+
+        detail.appendChild(div);
+    });
+
+    document.getElementById("roundingNote").textContent =
+        remainder > 0
+        ? `※ 나머지 ${remainder}원은 참석자 등록 순서대로 1원씩 추가 부담합니다.`
+        : "※ 모든 금액은 원 단위로 계산했습니다.";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// 전체 초기화
+function resetAll() {
+    if (!confirm("모든 내용을 삭제할까요?")) return;
+
+    people = [];
+    expenses = [];
+
+    renderPeople();
+    renderPayer();
+    renderExpenses();
+    hideResult();
+}
+
+// Enter 키 지원
+document.getElementById("personName").addEventListener(
+    "keydown", e => {
+        if (e.key === "Enter") addPerson();
+    }
+);
+
+document.getElementById("expenseAmount").addEventListener(
+    "keydown", e => {
+        if (e.key === "Enter") addExpense();
+    }
+);
+</script>
+
+</body>
+</html>
